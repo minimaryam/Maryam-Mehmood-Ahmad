@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sailfish Woodworking | Dallas, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --walnut: #2C1A0E;
+    --mahogany: #5C2E0A;
+    --amber: #C17B2C;
+    --gold: #D4A050;
+    --cream: #F5ECD7;
+    --parchment: #EFE0C0;
+    --birch: #FAF5EC;
+    --forest: #2B3D2B;
+    --sage: #4A6741;
+    --charcoal: #1C1C1C;
+    --mid: #6B5B4B;
+    --light-grain: #E8D5B0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--birch);
+    color: var(--walnut);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 18px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(44, 26, 14, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(193, 123, 44, 0.3);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .logo-mark {
+    width: 42px; height: 42px;
+    background: var(--amber);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+  .logo-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px; font-weight: 300;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+  }
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px; font-weight: 400;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-cta {
+    background: var(--amber); color: var(--walnut) !important;
+    padding: 10px 24px; border-radius: 2px;
+    font-weight: 500 !important; opacity: 1 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--walnut);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(193,123,44,0.04) 2px, rgba(193,123,44,0.04) 4px),
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(193,123,44,0.03) 60px, rgba(193,123,44,0.03) 62px);
+  }
+  .hero-ring {
+    position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+    width: 700px; height: 700px; border-radius: 50%;
+    border: 1px solid rgba(193,123,44,0.12);
+  }
+  .hero-ring-2 {
+    position: absolute; right: 80px; top: 50%; transform: translateY(-50%);
+    width: 500px; height: 500px; border-radius: 50%;
+    border: 1px solid rgba(193,123,44,0.08);
+  }
+  .hero-ring-3 {
+    position: absolute; right: 200px; top: 50%; transform: translateY(-50%);
+    width: 320px; height: 320px; border-radius: 50%;
+    background: rgba(92, 46, 10, 0.3);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 60px; max-width: 700px;
+    animation: fadeUp 1s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+  .hero-tag::before {
+    content: ''; display: block;
+    width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 700; line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--gold);
+  }
+  .hero p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 300;
+    color: rgba(245, 236, 215, 0.75);
+    line-height: 1.8; max-width: 480px;
+    margin-bottom: 44px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--amber); color: var(--walnut);
+    padding: 16px 36px; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--cream);
+    padding: 15px 36px;
+    border: 1px solid rgba(245,236,215,0.3);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 400;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.25s, color 0.25s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    position: absolute; bottom: 50px; right: 60px;
+    display: flex; gap: 50px; z-index: 2;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px; font-weight: 700;
+    color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(245,236,215,0.5); margin-top: 6px;
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 100px 60px; }
+  .section-tag {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-tag::after { content: ''; display: block; width: 40px; height: 1px; background: var(--amber); }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700; line-height: 1.1;
+    color: var(--walnut);
+  }
+  h2 em { font-style: italic; color: var(--amber); }
+
+  /* SERVICES */
+  #services { background: var(--birch); }
+  .services-header { max-width: 560px; margin-bottom: 70px; }
+  .services-header p {
+    margin-top: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 300; line-height: 1.75;
+    color: var(--mid);
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+  }
+  .service-card {
+    background: var(--walnut);
+    padding: 48px 40px;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--amber);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .service-card:hover { background: var(--mahogany); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    font-size: 36px; margin-bottom: 28px;
+    display: block;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 600;
+    color: var(--cream); margin-bottom: 14px;
+  }
+  .service-card p {
+    font-size: 14px; line-height: 1.8;
+    color: rgba(245,236,215,0.6);
+  }
+  .service-num {
+    position: absolute; top: 24px; right: 32px;
+    font-family: 'Playfair Display', serif;
+    font-size: 64px; font-weight: 700;
+    color: rgba(193,123,44,0.08);
+    line-height: 1;
+  }
+
+  /* ABOUT */
+  #about { background: var(--parchment); }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-main {
+    width: 100%; aspect-ratio: 4/5;
+    background: linear-gradient(145deg, var(--mahogany), var(--walnut));
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .wood-rings {
+    position: absolute;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 160, 80, 0.2);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+  }
+  .wood-rings::before {
+    content: '';
+    position: absolute; inset: 20px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 160, 80, 0.15);
+  }
+  .wood-rings::after {
+    content: '';
+    position: absolute; inset: 45px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 160, 80, 0.12);
+  }
+  .about-img-text {
+    position: absolute; text-align: center; z-index: 2;
+  }
+  .about-img-text .big {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px; font-weight: 700;
+    color: rgba(212, 160, 80, 0.25);
+    line-height: 1;
+  }
+  .about-img-text .small {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-top: 8px;
+  }
+  .about-badge {
+    position: absolute; bottom: -24px; right: -24px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: var(--amber);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; gap: 2px;
+  }
+  .badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700;
+    color: var(--walnut); line-height: 1;
+  }
+  .badge-text {
+    font-size: 9px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--walnut); opacity: 0.7; line-height: 1.3;
+  }
+  .about-content h2 { margin-bottom: 24px; }
+  .about-content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px; font-weight: 300; line-height: 1.85;
+    color: var(--mid); margin-bottom: 20px;
+  }
+  .about-features { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .feature-item {
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .feature-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--walnut); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .feature-label {
+    font-size: 13px; font-weight: 500;
+    color: var(--walnut); margin-top: 2px;
+  }
+  .feature-sub {
+    font-size: 12px; color: var(--mid); margin-top: 3px;
+  }
+
+  /* GALLERY */
+  #gallery { background: var(--walnut); padding-bottom: 80px; }
+  #gallery h2, #gallery .section-tag { color: var(--cream); }
+  #gallery h2 em { color: var(--gold); }
+  #gallery .section-tag { color: var(--gold); }
+  #gallery .section-tag::after { background: var(--gold); }
+  .gallery-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 50px; }
+  .gallery-header p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; color: rgba(245,236,215,0.6);
+    max-width: 400px; line-height: 1.7; flex-shrink: 0;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 220px 220px;
+    gap: 4px;
+  }
+  .g-item {
+    border-radius: 2px;
+    position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+    padding: 20px;
+    transition: transform 0.4s;
+  }
+  .g-item:hover { transform: scale(1.01); }
+  .g-item:nth-child(1) { grid-column: span 5; grid-row: span 2; background: linear-gradient(160deg, #4A2010, #2C1A0E); }
+  .g-item:nth-child(2) { grid-column: span 4; background: linear-gradient(160deg, #5C3215, #3A2010); }
+  .g-item:nth-child(3) { grid-column: span 3; background: linear-gradient(160deg, #3D2510, #251508); }
+  .g-item:nth-child(4) { grid-column: span 3; background: linear-gradient(160deg, #6B4020, #412810); }
+  .g-item:nth-child(5) { grid-column: span 4; background: linear-gradient(160deg, #50300A, #2C1A05); }
+  .g-overlay {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(212,160,80,0.03) 3px, rgba(212,160,80,0.03) 4px);
+  }
+  .g-label {
+    position: relative; z-index: 2;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; color: var(--gold); font-style: italic;
+  }
+  .g-icon {
+    position: absolute; top: 20px; right: 20px;
+    font-size: 28px; opacity: 0.5;
+  }
+
+  /* PROCESS */
+  #process { background: var(--birch); }
+  .process-header { text-align: center; max-width: 580px; margin: 0 auto 70px; }
+  .process-header p { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 300; color: var(--mid); margin-top: 18px; line-height: 1.8; }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 36px; left: 10%; right: 10%;
+    height: 1px; background: linear-gradient(90deg, transparent, var(--amber), transparent);
+  }
+  .step { padding: 0 30px; text-align: center; }
+  .step-circle {
+    width: 72px; height: 72px; border-radius: 50%;
+    border: 2px solid var(--amber);
+    background: var(--birch);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: var(--amber);
+    position: relative; z-index: 1;
+    transition: background 0.3s, color 0.3s;
+  }
+  .step:hover .step-circle { background: var(--amber); color: var(--walnut); }
+  .step h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 600; color: var(--walnut); margin-bottom: 12px;
+  }
+  .step p { font-size: 13px; line-height: 1.7; color: var(--mid); }
+
+  /* CONTACT */
+  #contact { background: var(--parchment); }
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  }
+  .contact-info h2 { margin-bottom: 28px; }
+  .contact-info p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px; font-weight: 300; line-height: 1.85;
+    color: var(--mid); margin-bottom: 40px;
+  }
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 24px;
+  }
+  .contact-detail-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--walnut); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .contact-detail-text .label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 4px;
+  }
+  .contact-detail-text .value {
+    font-size: 15px; color: var(--walnut); font-weight: 500;
+  }
+  .contact-detail-text .value a { color: inherit; text-decoration: none; }
+  .contact-detail-text .value a:hover { color: var(--amber); }
+
+  .contact-form { background: var(--walnut); padding: 50px 48px; border-radius: 2px; }
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 600; color: var(--cream); margin-bottom: 32px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(193,123,44,0.25);
+    padding: 14px 16px; border-radius: 2px;
+    color: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 14px;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(245,236,215,0.3); }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--amber);
+  }
+  .form-group select { cursor: pointer; appearance: none; }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: var(--walnut); }
+  .submit-btn {
+    width: 100%; background: var(--amber); color: var(--walnut);
+    padding: 16px; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase;
+    transition: background 0.25s;
+    border-radius: 2px;
+    margin-top: 8px;
+  }
+  .submit-btn:hover { background: var(--gold); }
+  .map-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 8px; font-size: 13px; color: var(--amber);
+    text-decoration: none; transition: gap 0.2s;
+  }
+  .map-link:hover { gap: 14px; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--walnut); }
+  #testimonials h2, #testimonials .section-tag { color: var(--cream); }
+  #testimonials h2 em { color: var(--gold); }
+  #testimonials .section-tag { color: var(--gold); }
+  #testimonials .section-tag::after { background: var(--gold); }
+  .testi-header { text-align: center; margin-bottom: 60px; }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+  }
+  .testi-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(193,123,44,0.15);
+    padding: 36px 32px; border-radius: 2px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .testi-card:hover { border-color: rgba(193,123,44,0.4); background: rgba(255,255,255,0.07); }
+  .testi-stars { color: var(--gold); font-size: 14px; margin-bottom: 18px; letter-spacing: 2px; }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 400; line-height: 1.8;
+    color: rgba(245,236,215,0.8); margin-bottom: 24px;
+    font-style: italic;
+  }
+  .testi-author { display: flex; align-items: center; gap: 14px; }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--amber);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700; color: var(--walnut);
+  }
+  .author-name { font-size: 14px; font-weight: 500; color: var(--cream); }
+  .author-loc { font-size: 12px; color: rgba(245,236,215,0.4); margin-top: 2px; }
+
+  /* POLICY MODALS */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: rgba(28,10,5,0.85);
+    backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal-box {
+    background: var(--birch); max-width: 760px; width: 100%;
+    max-height: 80vh; border-radius: 4px; overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+  }
+  .modal-header {
+    background: var(--walnut); padding: 28px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .modal-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 600; color: var(--cream);
+  }
+  .modal-close {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.08); border: none; cursor: pointer;
+    color: var(--cream); font-size: 18px; display: flex;
+    align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.15); }
+  .modal-body {
+    padding: 40px; overflow-y: auto; flex: 1;
+  }
+  .modal-body h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 600; color: var(--walnut);
+    margin: 28px 0 10px;
+  }
+  .modal-body h4:first-child { margin-top: 0; }
+  .modal-body p {
+    font-size: 14px; line-height: 1.9; color: var(--mid); margin-bottom: 12px;
+  }
+  .modal-body ul { padding-left: 20px; }
+  .modal-body ul li { font-size: 14px; line-height: 1.9; color: var(--mid); margin-bottom: 6px; }
+
+  /* FOOTER */
+  footer { background: var(--charcoal); padding: 70px 60px 40px; }
+  .footer-top {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 50px;
+    padding-bottom: 50px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 36px;
+  }
+  .footer-brand .logo-text { font-size: 22px; margin-bottom: 16px; display: block; }
+  .footer-brand p {
+    font-size: 13px; line-height: 1.8; color: rgba(255,255,255,0.4); margin-bottom: 24px;
+  }
+  .footer-social { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: rgba(255,255,255,0.5);
+    cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 12px; }
+  .footer-col ul li a {
+    font-size: 13px; color: rgba(255,255,255,0.45);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--cream); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.3); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a {
+    font-size: 12px; color: rgba(255,255,255,0.3);
+    text-decoration: none; cursor: pointer;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-content { padding: 0 24px; }
+    .hero-stats { position: relative; bottom: auto; right: auto; padding: 30px 24px; background: rgba(255,255,255,0.04); border-top: 1px solid rgba(193,123,44,0.15); justify-content: center; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .g-item { grid-column: span 1 !important; grid-row: span 1 !important; aspect-ratio: 1.5; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .process-steps::before { display: none; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 30px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .about-badge { right: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="logo-mark"></div>
+    <div>
+      <span class="logo-text">Sailfish Woodworking</span>
+      <span class="logo-sub">Crafted in Dallas, TX</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Portfolio</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-texture"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring-2"></div>
+  <div class="hero-ring-3"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Est. in Dallas, Texas</div>
+    <h1>Where Wood Becomes <em>Art</em></h1>
+    <p>Bespoke woodworking crafted with precision, passion, and respect for the material. From custom furniture to architectural millwork.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Request a Quote</a>
+      <a href="#gallery" class="btn-outline">View Our Work</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-num">800+</div><div class="stat-label">Projects Done</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Satisfaction</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-tag">What We Do</div>
+    <h2>Craftsmanship in Every <em>Detail</em></h2>
+    <p>From residential pieces to commercial installations, every project receives the same devotion to quality and artistry.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">🪑</span>
+      <div class="service-num">01</div>
+      <h3>Custom Furniture</h3>
+      <p>Tables, chairs, beds, and statement pieces designed and built exclusively for your space and vision.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🚪</span>
+      <div class="service-num">02</div>
+      <h3>Cabinetry & Built-ins</h3>
+      <p>Kitchen cabinets, closets, bookshelves, and entertainment centers that fit perfectly and last generations.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🏗️</span>
+      <div class="service-num">03</div>
+      <h3>Architectural Millwork</h3>
+      <p>Crown molding, wainscoting, coffered ceilings, and custom trim work that transforms ordinary spaces.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🛠️</span>
+      <div class="service-num">04</div>
+      <h3>Restoration & Repair</h3>
+      <p>Bringing beloved heirloom pieces back to life with careful restoration and expert repair techniques.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-img-main">
+        <div class="wood-rings"></div>
+        <div class="about-img-text">
+          <div class="big">SW</div>
+          <div class="small">Since 2009</div>
+        </div>
+      </div>
+      <div class="about-badge">
+        <div class="badge-num">A+</div>
+        <div class="badge-text">Quality<br/>Rated</div>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <div class="section-tag">Our Story</div>
+      <h2>Passion for the <em>Craft</em></h2>
+      <p>Sailfish Woodworking was founded on a simple belief — that true craftsmanship never goes out of style. Every grain, joint, and finish tells a story.</p>
+      <p>Based in Dallas, TX, we serve homeowners, architects, and interior designers who demand pieces that are as functional as they are beautiful.</p>
+      <div class="about-features">
+        <div class="feature-item">
+          <div class="feature-icon">🌲</div>
+          <div>
+            <div class="feature-label">Sustainably Sourced</div>
+            <div class="feature-sub">Responsibly harvested wood</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">✋</div>
+          <div>
+            <div class="feature-label">Hand-Finished</div>
+            <div class="feature-sub">Every surface perfected</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📐</div>
+          <div>
+            <div class="feature-label">Precise Joinery</div>
+            <div class="feature-sub">Built to stand the test of time</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🤝</div>
+          <div>
+            <div class="feature-label">Client-First</div>
+            <div class="feature-sub">Collaboration every step</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div>
+      <div class="section-tag">Portfolio</div>
+      <h2>Our Finest <em>Work</em></h2>
+    </div>
+    <p>A curated look at projects that showcase the range and depth of our craft.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item"><div class="g-overlay"></div><span class="g-icon">🪑</span><div class="g-label">Custom Dining Table</div></div>
+    <div class="g-item"><div class="g-overlay"></div><span class="g-icon">🚪</span><div class="g-label">Kitchen Cabinetry</div></div>
+    <div class="g-item"><div class="g-overlay"></div><span class="g-icon">📚</span><div class="g-label">Built-in Bookcase</div></div>
+    <div class="g-item"><div class="g-overlay"></div><span class="g-icon">🛏️</span><div class="g-label">Bedroom Suite</div></div>
+    <div class="g-item"><div class="g-overlay"></div><span class="g-icon">🏗️</span><div class="g-label">Crown Millwork</div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-header reveal">
+    <div class="section-tag">How We Work</div>
+    <h2>Our <em>Process</em></h2>
+    <p>Every great piece starts with a conversation. Here's how we bring your vision from concept to completion.</p>
+  </div>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-circle">1</div>
+      <h3>Consultation</h3>
+      <p>We listen to your needs, review the space, and understand your style and budget.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-circle">2</div>
+      <h3>Design</h3>
+      <p>Our craftsmen create detailed drawings and material samples for your approval.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-circle">3</div>
+      <h3>Build</h3>
+      <p>We handcraft every piece in our Dallas workshop using premium materials.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-circle">4</div>
+      <h3>Install</h3>
+      <p>We deliver, install, and make sure everything is perfect before we leave.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-header reveal">
+    <div class="section-tag" style="justify-content:center;">Client Stories</div>
+    <h2>What Our <em>Clients</em> Say</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The dining table they built for us is an absolute showpiece. Every guest asks about it. The craftsmanship is truly extraordinary."</p>
+      <div class="testi-author">
+        <div class="author-avatar">JM</div>
+        <div>
+          <div class="author-name">James Mitchell</div>
+          <div class="author-loc">Dallas, TX</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Our kitchen cabinets transformed the entire home. They worked with us every step of the way and delivered beyond expectations."</p>
+      <div class="testi-author">
+        <div class="author-avatar">SR</div>
+        <div>
+          <div class="author-name">Sarah Reynolds</div>
+          <div class="author-loc">Plano, TX</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Professional, punctual, and incredibly talented. The millwork they did on our new office made the entire space feel premium."</p>
+      <div class="testi-author">
+        <div class="author-avatar">DK</div>
+        <div>
+          <div class="author-name">David Kim</div>
+          <div class="author-loc">Frisco, TX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <div class="section-tag">Get in Touch</div>
+      <h2>Let's Build Something <em>Together</em></h2>
+      <p>Ready to start your project? Reach out and we'll schedule a free consultation at your location.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text">
+          <div class="label">Our Workshop</div>
+          <div class="value">618 Kirkwood Dr, Dallas, TX 75218</div>
+          <a class="map-link" href="https://maps.google.com/?q=618+Kirkwood+Dr,+Dallas,+TX+75218" target="_blank">View on Map →</a>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📞</div>
+        <div class="contact-detail-text">
+          <div class="label">Phone</div>
+          <div class="value"><a href="tel:03045678902">0304-567-8902</a></div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">🕐</div>
+        <div class="contact-detail-text">
+          <div class="label">Working Hours</div>
+          <div class="value">Mon–Fri: 8am–6pm · Sat: 9am–3pm</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-title">Request a Free Quote</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="John"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Doe"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+1 (000) 000-0000"/>
+      </div>
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select>
+          <option value="">Select a service…</option>
+          <option>Custom Furniture</option>
+          <option>Cabinetry & Built-ins</option>
+          <option>Architectural Millwork</option>
+          <option>Restoration & Repair</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Project Details</label>
+        <textarea placeholder="Tell us about your project, timeline, and any specific requirements…"></textarea>
+      </div>
+      <button class="submit-btn" onclick="alert('Thank you! We will be in touch within 24 hours.')">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo-text" style="font-family:'Playfair Display',serif;color:var(--cream);">Sailfish Woodworking</span>
+      <p>Handcrafted woodworking from the heart of Dallas, Texas. Built with pride, delivered with care.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="#" title="Facebook">f</a>
+        <a class="social-btn" href="#" title="Instagram">in</a>
+        <a class="social-btn" href="#" title="Pinterest">p</a>
+        <a class="social-btn" href="#" title="Houzz">h</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Custom Furniture</a></li>
+        <li><a href="#services">Cabinetry</a></li>
+        <li><a href="#services">Millwork</a></li>
+        <li><a href="#services">Restoration</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#gallery">Portfolio</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:03045678902">0304-567-8902</a></li>
+        <li><a href="#">618 Kirkwood Dr</a></li>
+        <li><a href="#">Dallas, TX 75218</a></li>
+        <li><a href="https://maps.google.com/?q=618+Kirkwood+Dr,+Dallas,+TX+75218" target="_blank">Get Directions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Sailfish Woodworking. All rights reserved.</p>
+    <div class="footer-links">
+      <a onclick="openModal('privacy')">Privacy Policy</a>
+      <a onclick="openModal('terms')">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<!-- PRIVACY POLICY MODAL -->
+<div class="modal-overlay" id="modal-privacy">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Privacy Policy</h3>
+      <button class="modal-close" onclick="closeModal('privacy')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p><strong>Last Updated:</strong> January 1, 2025 &nbsp;|&nbsp; <strong>Sailfish Woodworking</strong> · 618 Kirkwood Dr, Dallas, TX 75218</p>
+
+      <h4>1. Information We Collect</h4>
+      <p>When you contact us through our website or by phone, we may collect: your name, email address, phone number, project details, and any other information you choose to share. We may also collect standard website usage data such as browser type and pages visited.</p>
+
+      <h4>2. How We Use Your Information</h4>
+      <ul>
+        <li>To respond to your inquiries and provide quotes</li>
+        <li>To communicate about ongoing projects and deliveries</li>
+        <li>To send occasional updates about our services (you may opt out at any time)</li>
+        <li>To improve our website and service quality</li>
+      </ul>
+
+      <h4>3. Information Sharing</h4>
+      <p>Sailfish Woodworking does not sell, rent, or trade your personal information to third parties. We may share information with trusted service providers (e.g., payment processors, delivery partners) solely to fulfill your project, who are bound by confidentiality obligations.</p>
+
+      <h4>4. Data Security</h4>
+      <p>We implement reasonable security measures to protect your personal information. However, no method of transmission over the internet is 100% secure. We encourage you to share sensitive information only through secure channels.</p>
+
+      <h4>5. Cookies</h4>
+      <p>Our website may use cookies to enhance your browsing experience. You can configure your browser to refuse cookies, though some portions of the site may not function correctly as a result.</p>
+
+      <h4>6. Your Rights</h4>
+      <p>You may request to access, correct, or delete any personal information we hold about you by contacting us at our address or phone number. We will respond to all requests within 30 days.</p>
+
+      <h4>7. Changes to This Policy</h4>
+      <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with the updated date. Continued use of our website constitutes acceptance of the revised policy.</p>
+
+      <h4>8. Contact</h4>
+      <p>For questions about this policy, contact Sailfish Woodworking at 618 Kirkwood Dr, Dallas, TX 75218, or by phone at 0304-567-8902.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TERMS OF SERVICE MODAL -->
+<div class="modal-overlay" id="modal-terms">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Terms of Service</h3>
+      <button class="modal-close" onclick="closeModal('terms')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p><strong>Last Updated:</strong> January 1, 2025 &nbsp;|&nbsp; <strong>Sailfish Woodworking</strong> · 618 Kirkwood Dr, Dallas, TX 75218</p>
+
+      <h4>1. Acceptance of Terms</h4>
+      <p>By engaging Sailfish Woodworking for services or using this website, you agree to be bound by these Terms of Service. If you do not agree, please do not use our services or website.</p>
+
+      <h4>2. Project Agreements & Estimates</h4>
+      <p>All custom woodworking projects require a written agreement signed by both parties before work commences. Estimates provided are valid for 30 days from the date of issue. Final pricing may vary based on material costs, scope changes, or client-requested modifications.</p>
+
+      <h4>3. Deposits & Payments</h4>
+      <ul>
+        <li>A deposit of 50% of the agreed project cost is required before work begins.</li>
+        <li>The remaining balance is due upon project completion and delivery/installation.</li>
+        <li>All payments are due within 7 days of invoice issuance unless otherwise agreed in writing.</li>
+        <li>Late payments may incur a 1.5% monthly fee on outstanding balances.</li>
+      </ul>
+
+      <h4>4. Material Selection & Availability</h4>
+      <p>Wood is a natural material subject to availability, grain variation, and seasonal changes. Sailfish Woodworking will present suitable alternatives if a specified material is unavailable, with client approval required before proceeding.</p>
+
+      <h4>5. Changes & Cancellations</h4>
+      <p>Requested changes after a project has commenced may incur additional charges and timeline adjustments. Cancellations after materials have been ordered are subject to material and labor costs incurred up to the cancellation date. Deposits are non-refundable once work has begun.</p>
+
+      <h4>6. Delivery & Installation</h4>
+      <p>Delivery and installation timelines are estimates and may vary due to material availability, project complexity, or unforeseen circumstances. We will communicate any delays promptly. The client is responsible for ensuring the installation site is accessible and prepared.</p>
+
+      <h4>7. Warranty</h4>
+      <p>Sailfish Woodworking warrants all custom work against defects in craftsmanship for a period of one (1) year from the date of delivery. This warranty does not cover damage caused by misuse, improper care, environmental conditions (humidity, direct sunlight), or normal wear and tear. Natural wood movement is not considered a defect.</p>
+
+      <h4>8. Limitation of Liability</h4>
+      <p>Our total liability for any claim arising out of a project shall not exceed the total amount paid by the client for that project. We are not liable for indirect, incidental, or consequential damages.</p>
+
+      <h4>9. Intellectual Property</h4>
+      <p>All custom designs, drawings, and plans created by Sailfish Woodworking remain our intellectual property unless explicitly transferred in writing. We reserve the right to photograph completed work for our portfolio and marketing materials.</p>
+
+      <h4>10. Governing Law</h4>
+      <p>These Terms are governed by the laws of the State of Texas, United States. Any disputes shall be resolved in the courts of Dallas County, Texas.</p>
+
+      <h4>11. Contact</h4>
+      <p>For questions about these Terms, contact Sailfish Woodworking at 618 Kirkwood Dr, Dallas, TX 75218, or by phone at 0304-567-8902.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.padding = window.scrollY > 60 ? '12px 60px' : '18px 60px';
+  });
+
+  // Modals
+  function openModal(type) {
+    document.getElementById('modal-' + type).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(type) {
+    document.getElementById('modal-' + type).classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) { m.classList.remove('active'); document.body.style.overflow = ''; } });
+  });
+</script>
+</body>
+</html>
